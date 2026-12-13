@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
@@ -17,7 +18,23 @@ import { TransactionsModule } from './modules/transactions/transactions.module';
 import { CommissionsModule } from './modules/commissions/commissions.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, UsersModule, PropertiesModule, PropertyTypesModule, LocationsModule, PropertyImagesModule, FavoritesModule, InquiriesModule, ViewingsModule, ClientPreferencesModule, PreferenceMatchesModule, TransactionsModule, CommissionsModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    PrismaModule,
+    AuthModule,
+    UsersModule,
+    PropertiesModule,
+    PropertyTypesModule,
+    LocationsModule,
+    PropertyImagesModule,
+    FavoritesModule,
+    InquiriesModule,
+    ViewingsModule,
+    ClientPreferencesModule,
+    PreferenceMatchesModule,
+    TransactionsModule,
+    CommissionsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
